@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logout Page</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2 id="status">You are Logged In</h2>
+
+    <button onclick="logout()">Logout</button>
+
+</div>
+
+<script>
+
+function logout(){
+    document.getElementById("status").innerText = "You are Logged Out";
+
+    setTimeout(() => {
+        alert("Successfully Logged Out");
+    }, 500);
+
+}
+
+</script>
+
+</body>
+</html>

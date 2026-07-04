@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment Page</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="payment-box">
+
+    <h2>Payment Gateway</h2>
+
+    <form>
+
+        <!-- Full Name -->
+
+        <input type="text" placeholder="Full Name" required>
+
+        <!-- Email -->
+
+        <input type="email" placeholder="Email Address" required>
+
+        <!-- Amount -->
+
+        <input type="number" placeholder="Enter Amount" required>
+
+        <!-- Payment Method -->
+
+        <select required>
+            <option value="">Select Payment Method</option>
+            <option>UPI</option>
+            <option>Debit Card</option>
+            <option>Credit Card</option>
+            <option>Net Banking</option>
+        </select>
+
+        <!-- Card Number -->
+
+        <input type="text" placeholder="Card / UPI Number">
+
+        <!-- Expiry -->
+
+        <div class="row">
+
+            <input type="text" placeholder="MM/YY">
+
+            <input type="password" placeholder="CVV">
+
+        </div>
+
+        <!-- Pay Button -->
+
+        <button type="submit">
+            Pay Now
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

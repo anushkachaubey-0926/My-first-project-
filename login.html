@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Page</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2 id="title">Login</h2>
+
+    <!-- LOGIN FORM -->
+    <form id="loginForm">
+
+        <input type="text" id="loginUser" placeholder="Username" required>
+        <input type="password" id="loginPass" placeholder="Password" required>
+
+        <button type="submit">Login</button>
+
+        <p>
+            Don't have account?
+            <a href="#" onclick="showSignup()">Sign Up</a>
+        </p>
+
+    </form>
+
+    <!-- SIGNUP FORM -->
+    <form id="signupForm" style="display:none;">
+
+        <input type="text" id="signupUser" placeholder="Create Username" required>
+        <input type="password" id="signupPass" placeholder="Create Password" required>
+
+        <button type="submit">Sign Up</button>
+
+        <p>
+            Already have account?
+            <a href="#" onclick="showLogin()">Login</a>
+        </p>
+
+    </form>
+
+    <!-- LOGOUT SECTION -->
+    <div id="logoutBox" style="display:none;">
+
+        <h3 id="welcomeText"></h3>
+
+        <button onclick="logout()">Sign Out</button>
+
+    </div>
+
+</div>
+
+<script>
+let savedUser = "";
+let savedPass = "";
+
+/* SHOW LOGIN */
+function showLogin(){
+    document.getElementById("loginForm").style.display = "block";
+    document.getElementById("signupForm").style.display = "none";
+    document.getElementById("logoutBox").style.display = "none";
+    document.getElementById("title").innerText = "Login";
+}
+
+/* SHOW SIGNUP */
+function showSignup(){
+    document.getElementById("loginForm").style.display = "none";
+    document.getElementById("signupForm").style.display = "block";
+    document.getElementById("logoutBox").style.display = "none";
+    document.getElementById("title").innerText = "Sign Up";
+}
+
+/* SIGNUP */
+document.getElementById("signupForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    savedUser = document.getElementById("signupUser").value;
+    savedPass = document.getElementById("signupPass").value;
+
+    alert("Signup Successful! Now Login");
+    showLogin();
+});
+
+/* LOGIN */
+document.getElementById("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let u = document.getElementById("loginUser").value;
+    let p = document.getElementById("loginPass").value;
+
+    if(u === savedUser && p === savedPass){
+        document.getElementById("loginForm").style.display = "none";
+        document.getElementById("logoutBox").style.display = "block";
+        document.getElementById("title").innerText = "Welcome";
+
+        document.getElementById("welcomeText").innerText =
+        "Welcome " + savedUser;
+    }
+    else{
+        alert("Wrong Username or Password");
+    }
+});
+
+/* LOGOUT */
+function logout(){
+    document.getElementById("logoutBox").style.display = "none";
+    showLogin();
+}
+</script>
+
+</body>
+</html>
